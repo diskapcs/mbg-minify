@@ -1,0 +1,27 @@
+src/
+├── components/
+│   ├── atoms/              # Level 1: Komponen paling dasar yang tidak bisa dipecah lagi
+│   │   ├── Button.jsx      # Tombol reusable dengan variants & sizes
+│   │   ├── Icon.jsx        # Wrapper untuk lucide-react icons
+│   │   └── index.js        # Export barrel file
+│   │
+│   ├── molecules/          # Level 2: Kombinasi dari atoms
+│   │   ├── FlowStepButton.jsx    # Button + positioning untuk flow step
+│   │   ├── DetailListItem.jsx    # Numbered list item untuk modal
+│   │   └── index.js              # Export barrel file
+│   │
+│   ├── organisms/          # Level 3: Kombinasi molecules yang kompleks
+│   │   ├── FlowStepsContainer.jsx  # Container semua flow buttons
+│   │   ├── FlowDetailModal.jsx     # Modal dengan header, body, list
+│   │   └── index.js                # Export barrel file
+│   │
+│   └── templates/          # Level 4: Layout page
+│       ├── MainLayout.jsx   # Layout dengan background image
+│       └── index.js         # Export barrel file
+│
+├── data/
+│   └── flowStepsData.js    # Data master untuk flow steps
+│
+├── App.jsx                 # Level 5: Main page (Pages)
+├── main.jsx               # Entry point
+└── index.css              # Global styles (Tailwind)
