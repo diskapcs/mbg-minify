@@ -17,7 +17,7 @@ export default function MBGFlowPage() {
 
       <FlowChart flows={flows} onNodeClick={setSelectedFlow} />
 
-      <DetailedFlowDiagram flows={flows} />
+      {/* <DetailedFlowDiagram flows={flows} />
 
       <FlowList
         flows={flows}
@@ -25,7 +25,7 @@ export default function MBGFlowPage() {
         onFlowClick={setSelectedFlow}
       />
 
-      <Legend />
+      <Legend /> */}
 
       {selectedFlow && (
         <FlowModal flow={selectedFlow} onClose={() => setSelectedFlow(null)} />

@@ -52,7 +52,7 @@ export default function FlowChart({ flows, onNodeClick }) {
     <div className="mb-12 overflow-hidden">
       {/* Title */}
       <div className="text-center mb-8">
-        <h2
+        {/* <h2
           className="text-2xl font-black mb-2"
           style={{
             color: colors.text.primary,
@@ -62,10 +62,10 @@ export default function FlowChart({ flows, onNodeClick }) {
           }}
         >
           FLOW DIAGRAM
-        </h2>
-        <p className="text-sm font-mono" style={{ color: colors.text.muted }}>
+        </h2> */}
+        {/* <p className="text-sm font-mono" style={{ color: colors.text.muted }}>
           End-to-End Process Overview
-        </p>
+        </p> */}
       </div>
 
       {/* Desktop View - Horizontal Flow */}

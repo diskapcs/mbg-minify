@@ -9,7 +9,7 @@ export default function Header() {
   const primaryColor = theme === "dark" ? "#00D4FF" : "#C3000C";
 
   return (
-    <div className="text-center mb-12 relative">
+    <div className="text-center mt-10 relative">
       {/* Theme Toggle - positioned absolute top right */}
       <div className="absolute top-0 right-0">
         <ThemeToggle />
@@ -22,9 +22,9 @@ export default function Header() {
 
       <Title color={primaryColor}>MBG FLOW SYSTEM</Title>
 
-      <Subtitle>
+      {/* <Subtitle>
         Yayasan → SPPG / Dapur → Sekolah → Feedback → Continuous Cycle
-      </Subtitle>
+      </Subtitle> */}
 
       <div
         className="mt-4 text-xs font-mono"
