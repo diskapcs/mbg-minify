@@ -13,6 +13,7 @@ import {
   RefreshCw,
   ChevronRight,
 } from "lucide-react";
+import { useTheme } from "../../context/ThemeContext";
 
 const flowIcons = {
   0: Users,
@@ -44,18 +45,25 @@ const flowColors = [
 
 export default function FlowChart({ flows, onNodeClick }) {
   const [hoveredNode, setHoveredNode] = useState(null);
+  const { theme, colors } = useTheme();
+  const isDark = theme === "dark";
 
   return (
     <div className="mb-12 overflow-hidden">
       {/* Title */}
       <div className="text-center mb-8">
         <h2
-          className="text-2xl font-black text-white mb-2"
-          style={{ textShadow: "0 0 30px rgba(0,212,255,0.3)" }}
+          className="text-2xl font-black mb-2"
+          style={{
+            color: colors.text.primary,
+            textShadow: isDark
+              ? "0 0 30px rgba(0,212,255,0.3)"
+              : "0 0 30px rgba(195,0,12,0.2)",
+          }}
         >
           FLOW DIAGRAM
         </h2>
-        <p className="text-sm text-gray-500 font-mono">
+        <p className="text-sm font-mono" style={{ color: colors.text.muted }}>
           End-to-End Process Overview
         </p>
       </div>
@@ -147,7 +155,10 @@ export default function FlowChart({ flows, onNodeClick }) {
                   >
                     {flow.title.split(" ")[0]}
                   </div>
-                  <div className="text-[10px] text-gray-500 text-center mt-1">
+                  <div
+                    className="text-[10px] text-center mt-1"
+                    style={{ color: colors.text.muted }}
+                  >
                     {flow.details.length} steps
                   </div>
                 </div>
@@ -201,12 +212,12 @@ export default function FlowChart({ flows, onNodeClick }) {
                         />
                       </path>
                     </svg>
-                    <div
+                    {/* <div
                       className="text-[10px] font-mono text-center !mt-1"
                       style={{ color: flow.color }}
                     >
                       LOOP BACK
-                    </div>
+                    </div> */}
                   </div>
                 )}
               </div>
@@ -289,8 +300,16 @@ export default function FlowChart({ flows, onNodeClick }) {
                     >
                       {flow.title}
                     </div>
-                    <div className="text-xs text-gray-500">{flow.subtitle}</div>
-                    <div className="text-[10px] text-gray-600 mt-1">
+                    <div
+                      className="text-xs"
+                      style={{ color: colors.text.muted }}
+                    >
+                      {flow.subtitle}
+                    </div>
+                    <div
+                      className="text-[10px] mt-1"
+                      style={{ color: colors.text.muted }}
+                    >
                       {flow.details.length} steps
                     </div>
                   </div>

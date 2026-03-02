@@ -1,8 +1,15 @@
+import { useTheme } from "../../context/ThemeContext";
+
 export function Title({ children, color, className = "" }) {
+  const { colors } = useTheme();
+
   return (
     <h1
-      className={`text-4xl font-black text-white mb-3 tracking-tight leading-none ${className}`}
-      style={{ textShadow: `0 0 60px ${color}30` }}
+      className={`text-4xl font-black mb-3 tracking-tight leading-none ${className}`}
+      style={{
+        color: colors.text.primary,
+        textShadow: `0 0 60px ${color}30`,
+      }}
     >
       {children}
     </h1>
@@ -10,9 +17,12 @@ export function Title({ children, color, className = "" }) {
 }
 
 export function Subtitle({ children, className = "" }) {
+  const { colors } = useTheme();
+
   return (
     <p
-      className={`text-gray-400 text-sm tracking-widest font-light ${className}`}
+      className={`text-sm tracking-widest font-light ${className}`}
+      style={{ color: colors.text.muted }}
     >
       {children}
     </p>
@@ -31,6 +41,7 @@ export function Label({ children, color, className = "" }) {
 }
 
 export function Heading({ children, level = 2, color, className = "" }) {
+  const { colors } = useTheme();
   const Tag = `h${level}`;
   const sizeClasses = {
     1: "text-4xl",
@@ -40,8 +51,11 @@ export function Heading({ children, level = 2, color, className = "" }) {
 
   return (
     <Tag
-      className={`${sizeClasses[level]} font-black text-white tracking-wide ${className}`}
-      style={color ? { textShadow: `0 0 30px ${color}50` } : {}}
+      className={`${sizeClasses[level]} font-black tracking-wide ${className}`}
+      style={{
+        color: colors.text.primary,
+        textShadow: color ? `0 0 30px ${color}50` : undefined,
+      }}
     >
       {children}
     </Tag>

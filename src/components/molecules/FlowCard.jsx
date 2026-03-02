@@ -1,15 +1,19 @@
 import { ChevronRight } from "lucide-react";
 import Icon from "../atoms/Icon";
+import { useTheme } from "../../context/ThemeContext";
 
 export default function FlowCard({ flow, onClick, hovered, onHover }) {
+  const { theme, colors } = useTheme();
+  const isDark = theme === "dark";
+
   return (
     <div
       className="relative cursor-pointer rounded-2xl border transition-all duration-500 select-none group"
       style={{
         borderColor: hovered ? flow.color : `${flow.color}40`,
         background: hovered
-          ? `linear-gradient(135deg, ${flow.color}18 0%, #0a0f1e 100%)`
-          : `linear-gradient(135deg, ${flow.color}08 0%, #0a0f1e 100%)`,
+          ? `linear-gradient(135deg, ${flow.color}18 0%, ${colors.bg.primary} 100%)`
+          : `linear-gradient(135deg, ${flow.color}08 0%, ${colors.bg.primary} 100%)`,
         boxShadow: hovered
           ? `0 0 40px ${flow.color}30, 0 0 80px ${flow.color}10`
           : "none",
@@ -56,7 +60,10 @@ export default function FlowCard({ flow, onClick, hovered, onHover }) {
           >
             FLOW {flow.id}
           </div>
-          <div className="font-bold text-lg text-white leading-tight tracking-wide">
+          <div
+            className="font-bold text-lg leading-tight tracking-wide"
+            style={{ color: colors.text.primary }}
+          >
             {flow.title}
           </div>
           <div

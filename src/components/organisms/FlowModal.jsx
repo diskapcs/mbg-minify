@@ -5,10 +5,13 @@ import { Label, Heading } from "../atoms/Text";
 import FlowTab from "../molecules/FlowTab";
 import KeyPointItem from "../molecules/KeyPointItem";
 import VisualBox from "../molecules/VisualBox";
+import { useTheme } from "../../context/ThemeContext";
 
 export default function FlowModal({ flow, onClose }) {
   const [activeDetail, setActiveDetail] = useState(0);
   const [animating, setAnimating] = useState(false);
+  const { theme, colors } = useTheme();
+  const isDark = theme === "dark";
 
   useEffect(() => {
     const handleKey = (e) => {
@@ -33,15 +36,18 @@ export default function FlowModal({ flow, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: "rgba(0,0,0,0.85)", backdropFilter: "blur(12px)" }}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 transition-colors duration-300"
+      style={{
+        background: colors.overlay,
+        backdropFilter: "blur(12px)",
+      }}
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-6xl rounded-3xl overflow-hidden border"
+        className="relative w-full max-w-6xl rounded-3xl overflow-hidden border transition-colors duration-300"
         style={{
           borderColor: `${flow.color}40`,
-          background: "linear-gradient(135deg, #0d1117 0%, #0a0f1e 100%)",
+          background: colors.bg.gradient,
           boxShadow: `0 0 80px ${flow.color}20, 0 0 160px ${flow.color}08`,
           maxHeight: "90vh",
           overflowY: "auto",
@@ -115,7 +121,10 @@ export default function FlowModal({ flow, onClose }) {
                 <Heading level={3}>{detail.title}</Heading>
               </div>
 
-              <p className="text-sm leading-relaxed text-gray-300 opacity-80">
+              <p
+                className="text-sm leading-relaxed opacity-80"
+                style={{ color: colors.text.secondary }}
+              >
                 {detail.description}
               </p>
 
