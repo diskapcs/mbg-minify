@@ -2,6 +2,7 @@ import { useState } from "react";
 import MainLayout from "../templates/MainLayout";
 import Header from "../organisms/Header";
 import FlowChart from "../organisms/FlowChart";
+import DetailedFlowDiagram from "../organisms/DetailedFlowDiagram";
 import FlowList from "../organisms/FlowList";
 import FlowModal from "../organisms/FlowModal";
 import Legend from "../organisms/Legend";
@@ -16,11 +17,13 @@ export default function MBGFlowPage() {
 
       <FlowChart flows={flows} onNodeClick={setSelectedFlow} />
 
-      {/* <FlowList
+      <DetailedFlowDiagram flows={flows} />
+
+      <FlowList
         flows={flows}
         connectorColors={connector_colors}
         onFlowClick={setSelectedFlow}
-      /> */}
+      />
 
       <Legend />
 

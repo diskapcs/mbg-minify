@@ -23,6 +23,7 @@ src/
 │   ├── organisms/       # Komponen kompleks
 │   │   ├── Header.jsx
 │   │   ├── FlowChart.jsx
+│   │   ├── DetailedFlowDiagram.jsx
 │   │   ├── FlowList.jsx
 │   │   ├── FlowModal.jsx
 │   │   └── Legend.jsx
@@ -159,6 +160,28 @@ Kombinasi molecules dan atoms yang membentuk bagian interface yang kompleks.
   - Droplets (Flow 9), RefreshCw (Flow 10), ChevronRight (connectors)
 - Animasi CSS: fadeInUp, fadeInLeft, slideRight, pulse ring, scale transform
 
+**DetailedFlowDiagram.jsx**
+
+- Komponen diagram alur proses yang detail dengan simbol flowchart standar
+- Props: `flows`
+- Fitur:
+  - Flowchart symbols: Start (oval), Process (rectangle), Decision (diamond), End (oval)
+  - Menampilkan 4 path lengkap sesuai legend:
+    - Path 1: 0 → 1 → 2 → 3 → 4 (Initial Process Chain)
+    - Path 2: 4 → 5 → 6 → 7 (Continuation Process)
+    - Path 3: 7 → 8 → 9 → 4 (Return Loop Path)
+    - Path 4: 7 → 10 → 1 (Improvement Loop Path)
+  - Decision point visualization di Flow 7
+  - Loop indicators dengan RotateCw icon
+  - Arrows dengan label (Return, Loop Back, Feedback, Improve)
+  - Curved dashed arrows untuk loop paths
+  - Responsive design (horizontal di desktop, vertical di mobile)
+  - Color-coded berdasarkan flow colors
+  - Themed (support dark & light mode)
+  - Grouped paths dalam bordered containers
+- Icons: PlayCircle (start), CheckCircle2 (end), GitBranch (decision), ArrowRight (flow), RotateCw (loop)
+- SVG untuk curved arrows dengan markers
+
 **FlowList.jsx**
 
 - Menggabungkan: FlowCard, FlowConnector
@@ -202,10 +225,10 @@ Halaman aplikasi yang menggabungkan semua komponen.
 
 **MBGFlowPage.jsx**
 
-- Menggabungkan: MainLayout, Header, FlowChart, FlowList, FlowModal, Legend
+- Menggabungkan: MainLayout, Header, FlowChart, DetailedFlowDiagram, FlowList, FlowModal, Legend
 - Mengelola state untuk modal (selectedFlow)
 - Import data dari `flowsData.jsx`
-- Layout: Header → FlowChart → FlowList → Legend + Modal (conditional)
+- Layout: Header → FlowChart → DetailedFlowDiagram → Legend + Modal (conditional)
 
 ---
 
