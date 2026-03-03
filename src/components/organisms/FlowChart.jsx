@@ -226,7 +226,7 @@ export default function FlowChart({ flows, onNodeClick }) {
         </div>
 
         {/* Legend Chips */}
-        <div className="flex flex-wrap justify-center gap-2 mt-20">
+        {/* <div className="flex flex-wrap justify-center gap-2 mt-20">
           {[
             { label: "Input", range: "0" },
             { label: "Planning", range: "1" },
@@ -248,7 +248,7 @@ export default function FlowChart({ flows, onNodeClick }) {
               {phase.label} ({phase.range})
             </div>
           ))}
-        </div>
+        </div> */}
       </div>
 
       {/* Mobile View - Vertical Flow */}
